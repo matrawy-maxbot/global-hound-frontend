@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
@@ -631,11 +631,22 @@ function PaymentForm() {
   );
 }
 
-// Wrapper Component with Stripe Elements
+// Loading component for Suspense fallback
+function PaymentLoading() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black flex items-center justify-center">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+    </div>
+  );
+}
+
+// Wrapper Component with Stripe Elements and Suspense
 export default function PaymentPage() {
   return (
-    <Elements stripe={stripePromise}>
-      <PaymentForm />
-    </Elements>
+    <Suspense fallback={<PaymentLoading />}>
+      <Elements stripe={stripePromise}>
+        <PaymentForm />
+      </Elements>
+    </Suspense>
   );
 }

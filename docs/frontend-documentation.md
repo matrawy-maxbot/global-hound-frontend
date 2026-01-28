@@ -1,129 +1,129 @@
-# 📚 توثيق مشروع Global Hound - Frontend
+# 📚 Global Hound Project Documentation - Frontend
 
-## � فهرس المحتويات
+## 📑 Table of Contents
 
-1. [نظرة عامة](#-نظرة-عامة)
-2. [التقنيات المستخدمة](#️-التقنيات-المستخدمة)
-3. [هيكل المشروع](#-هيكل-المشروع)
-4. [نظام المصادقة](#-نظام-المصادقة-authentication-system)
-   - [أنواع المستخدمين](#أنواع-المستخدمين-user-roles)
-   - [واجهة المستخدم](#واجهة-المستخدم-user-interface)
-   - [سياق المصادقة](#سياق-المصادقة-auth-context)
-   - [آلية إدارة التوكن](#آلية-إدارة-التوكن)
-5. [الصفحات والمكونات](#-الصفحات-والمكونات)
-   - [الصفحة الرئيسية](#1-الصفحة-الرئيسية-)
-   - [صفحة تسجيل الدخول](#2-صفحة-تسجيل-الدخول-login)
-   - [صفحة التسجيل](#3-صفحة-التسجيل-register)
-   - [صفحة الحساب](#4-صفحة-الحساب-account)
-   - [صفحة الخطط](#5-صفحة-الخطط-plans)
-   - [صفحة الدفع](#6-صفحة-الدفع-payment)
-   - [صفحة نجاح الدفع](#7-صفحة-نجاح-الدفع-paymentsuccess)
-   - [صفحة إدارة المستخدمين](#8-صفحة-إدارة-المستخدمين-users)
-   - [صفحة إدارة المشرفين](#9-صفحة-إدارة-المشرفين-admins)
-   - [صفحة إدارة السيارات](#10-صفحة-إدارة-السيارات-cars)
-6. [المكونات](#-المكونات)
-7. [مزودات السياق](#-مزودات-السياق-context-providers)
-8. [الإعدادات](#️-الإعدادات)
-9. [التصميم والأنماط](#-التصميم-والأنماط)
-10. [نقاط نهاية API](#-نقاط-نهاية-api-api-endpoints)
-11. [سكربتات التشغيل](#-سكربتات-التشغيل)
-12. [تشغيل المشروع](#-تشغيل-المشروع)
-13. [ملاحظات مهمة](#-ملاحظات-مهمة)
-14. [الأمان والحماية](#-الأمان-والحماية)
-15. [الدعم والتواصل](#-الدعم-والتواصل)
-
----
-
-## �📋 نظرة عامة
-
-**Global Hound** هو تطبيق ويب حديث مبني باستخدام **Next.js 16** مع **React 19** و **TypeScript**. يوفر التطبيق منصة شاملة لإدارة المشاريع مع نظام مصادقة متعدد الطرق، نظام اشتراكات مدفوعة عبر Stripe، ولوحة تحكم للمستخدمين والمشرفين.
+1. [Overview](#-overview)
+2. [Technologies Used](#️-technologies-used)
+3. [Project Structure](#-project-structure)
+4. [Authentication System](#-authentication-system)
+   - [User Roles](#user-roles)
+   - [User Interface](#user-interface)
+   - [Auth Context](#auth-context)
+   - [Token Management](#token-management)
+5. [Pages and Components](#-pages-and-components)
+   - [Home Page](#1-home-page-)
+   - [Login Page](#2-login-page-login)
+   - [Register Page](#3-register-page-register)
+   - [Account Page](#4-account-page-account)
+   - [Plans Page](#5-plans-page-plans)
+   - [Payment Page](#6-payment-page-payment)
+   - [Payment Success Page](#7-payment-success-page-paymentsuccess)
+   - [User Management Page](#8-user-management-page-users)
+   - [Admin Management Page](#9-admin-management-page-admins)
+   - [Car Management Page](#10-car-management-page-cars)
+6. [Components](#-components)
+7. [Context Providers](#-context-providers)
+8. [Configuration](#️-configuration)
+9. [Design and Styles](#-design-and-styles)
+10. [API Endpoints](#-api-endpoints)
+11. [Scripts](#-scripts)
+12. [Running the Project](#-running-the-project)
+13. [Important Notes](#-important-notes)
+14. [Security](#-security)
+15. [Support and Contact](#-support-and-contact)
 
 ---
 
-## 🛠️ التقنيات المستخدمة
+## 📋 Overview
+
+**Global Hound** is a modern web application built with **Next.js 16**, **React 19**, and **TypeScript**. The application provides a comprehensive project management platform with multi-method authentication, paid subscription system via Stripe, and a control panel for users and admins.
+
+---
+
+## 🛠️ Technologies Used
 
 ### Frontend Stack
-| التقنية | الإصدار | الوصف |
-|---------|---------|-------|
-| Next.js | 16.1.4 | إطار عمل React للإنتاج |
-| React | 19.2.3 | مكتبة واجهة المستخدم |
-| TypeScript | ^5 | لغة البرمجة |
-| Tailwind CSS | ^4 | إطار CSS للتنسيق |
-| @react-oauth/google | ^0.13.4 | مصادقة Google OAuth |
-| @stripe/stripe-js | ^8.6.4 | Stripe للمدفوعات |
-| @stripe/react-stripe-js | ^5.5.0 | مكونات React لـ Stripe |
+| Technology | Version | Description |
+|------------|---------|-------------|
+| Next.js | 16.1.4 | React framework for production |
+| React | 19.2.3 | UI library |
+| TypeScript | ^5 | Programming language |
+| Tailwind CSS | ^4 | CSS framework for styling |
+| @react-oauth/google | ^0.13.4 | Google OAuth authentication |
+| @stripe/stripe-js | ^8.6.4 | Stripe for payments |
+| @stripe/react-stripe-js | ^5.5.0 | React components for Stripe |
 
-### أدوات التطوير
-- ESLint (^9) مع eslint-config-next
-- PostCSS مع @tailwindcss/postcss
-- TypeScript مع @types/react و @types/node
+### Development Tools
+- ESLint (^9) with eslint-config-next
+- PostCSS with @tailwindcss/postcss
+- TypeScript with @types/react and @types/node
 
 ---
 
-## 📁 هيكل المشروع
+## 📁 Project Structure
 
 ```
 global-hound/
-├── app/                          # صفحات Next.js App Router
-│   ├── layout.tsx                # التخطيط الرئيسي
-│   ├── page.tsx                  # الصفحة الرئيسية
-│   ├── globals.css               # الأنماط العامة
+├── app/                          # Next.js App Router pages
+│   ├── layout.tsx                # Main layout
+│   ├── page.tsx                  # Home page
+│   ├── globals.css               # Global styles
 │   ├── account/
-│   │   └── page.tsx              # صفحة الحساب الشخصي
+│   │   └── page.tsx              # Account page
 │   ├── admins/
-│   │   └── page.tsx              # صفحة إدارة المشرفين
+│   │   └── page.tsx              # Admin management page
 │   ├── cars/
-│   │   └── page.tsx              # صفحة إدارة السيارات
+│   │   └── page.tsx              # Car management page
 │   ├── login/
-│   │   └── page.tsx              # صفحة تسجيل الدخول
+│   │   └── page.tsx              # Login page
 │   ├── payment/
-│   │   ├── page.tsx              # صفحة الدفع
+│   │   ├── page.tsx              # Payment page
 │   │   └── success/
-│   │       └── page.tsx          # صفحة نجاح الدفع
+│   │       └── page.tsx          # Payment success page
 │   ├── plans/
-│   │   └── page.tsx              # صفحة الخطط والأسعار
+│   │   └── page.tsx              # Plans and pricing page
 │   ├── register/
-│   │   └── page.tsx              # صفحة التسجيل
+│   │   └── page.tsx              # Registration page
 │   └── users/
-│       └── page.tsx              # صفحة إدارة المستخدمين
+│       └── page.tsx              # User management page
 ├── components/
-│   └── google-login-button.tsx   # زر تسجيل الدخول بـ Google
+│   └── google-login-button.tsx   # Google login button
 ├── lib/
-│   ├── auth-context.tsx          # سياق المصادقة
-│   └── google-auth-provider.tsx  # مزود Google OAuth
+│   ├── auth-context.tsx          # Authentication context
+│   └── google-auth-provider.tsx  # Google OAuth provider
 ├── docs/
 │   └── stripe-api-documentation.md
-├── public/                       # الملفات الثابتة
-├── .env.local                    # متغيرات البيئة
-├── next.config.ts                # إعدادات Next.js
-├── tsconfig.json                 # إعدادات TypeScript
-├── package.json                  # تبعيات المشروع
-└── postcss.config.mjs            # إعدادات PostCSS
+├── public/                       # Static files
+├── .env.local                    # Environment variables
+├── next.config.ts                # Next.js configuration
+├── tsconfig.json                 # TypeScript configuration
+├── package.json                  # Project dependencies
+└── postcss.config.mjs            # PostCSS configuration
 ```
 
 ---
 
-## 🔐 نظام المصادقة (Authentication System)
+## 🔐 Authentication System
 
-### نظرة عامة
-يدعم التطبيق طريقتين للمصادقة:
-1. **Local Authentication**: تسجيل الدخول بالبريد الإلكتروني وكلمة المرور
-2. **Google OAuth**: تسجيل الدخول عبر حساب Google
+### Overview
+The application supports two authentication methods:
+1. **Local Authentication**: Login with email and password
+2. **Google OAuth**: Login with Google account
 
-### أنواع المستخدمين (User Roles)
+### User Roles
 
 ```typescript
 type UserRole = 'owner' | 'admin' | 'user' | 'guest';
 ```
 
-| الدور | الوصف | الصلاحيات |
-|-------|-------|-----------|
-| `owner` | المالك | جميع الصلاحيات - إدارة كاملة |
-| `admin` | مشرف | صلاحيات محددة قابلة للتخصيص |
-| `user` | مستخدم عادي | صلاحيات أساسية |
-| `guest` | زائر | بدون صلاحيات |
+| Role | Description | Permissions |
+|------|-------------|-------------|
+| `owner` | Owner | All permissions - Full management |
+| `admin` | Admin | Customizable specific permissions |
+| `user` | Regular user | Basic permissions |
+| `guest` | Guest | No permissions |
 
-### واجهة المستخدم (User Interface)
+### User Interface
 
 ```typescript
 interface User {
@@ -145,7 +145,7 @@ interface AuthUser extends User {
 }
 ```
 
-### واجهة الاشتراك (Subscription Interface)
+### Subscription Interface
 
 ```typescript
 interface SubscriptionInfo {
@@ -161,13 +161,13 @@ interface SubscriptionInfo {
 }
 ```
 
-### سياق المصادقة (Auth Context)
+### Auth Context
 
-يوفر `AuthContext` الوظائف والحالات التالية:
+`AuthContext` provides the following functions and states:
 
 ```typescript
 interface AuthContextType {
-    // الحالات
+    // States
     user: AuthUser | null;
     token: string | null;
     isLoading: boolean;
@@ -177,7 +177,7 @@ interface AuthContextType {
     hasActiveSubscription: boolean;
     subscriptions: SubscriptionInfo[];
     
-    // الوظائف
+    // Functions
     hasPermission: (permission: string) => boolean;
     hasSubscription: (planName: string) => boolean;
     login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
@@ -188,123 +188,123 @@ interface AuthContextType {
 }
 ```
 
-### آلية إدارة التوكن
+### Token Management
 
-1. **تخزين التوكن**: يتم تخزين `token` و `refreshToken` في `localStorage`
-2. **تحديث التوكن**: عند انتهاء صلاحية التوكن (401)، يتم محاولة تحديثه تلقائياً
-3. **جلب البيانات**: يتم جلب بيانات المستخدم والصلاحيات والاشتراكات بالتوازي
+1. **Token Storage**: `token` and `refreshToken` are stored in `localStorage`
+2. **Token Refresh**: When token expires (401), automatic refresh is attempted
+3. **Data Fetching**: User data, permissions, and subscriptions are fetched in parallel
 
-### نقاط نهاية API للمصادقة
+### Authentication API Endpoints
 
-| الطريقة | المسار | الوصف |
-|---------|--------|-------|
-| POST | `/auth/login/email` | تسجيل الدخول بالبريد وكلمة المرور |
-| POST | `/auth/register` | إنشاء حساب جديد |
-| POST | `/auth/google` | تسجيل الدخول عبر Google |
-| POST | `/auth/refresh-token` | تحديث التوكن |
-| GET | `/auth/me` | جلب بيانات المستخدم الحالي |
-| GET | `/auth/validate` | التحقق من التوكن وجلب الصلاحيات |
-
----
-
-## 📄 الصفحات والمكونات
-
-### 1. الصفحة الرئيسية (`/`)
-
-**الملف**: `app/page.tsx`
-
-**الميزات**:
-- شريط تنقل ثابت مع روابط للخطط والسيارات
-- عرض حالة المصادقة (تسجيل الدخول/الخروج)
-- قسم Hero مع رسائل ترحيبية
-- عرض 3 ميزات رئيسية:
-  - 🔒 High Security - حماية متقدمة للبيانات
-  - ⚡ Ultra Fast - أداء سريع وموثوق
-  - ⚙️ Full Customization - خيارات تخصيص واسعة
-- CTA للاشتراك في الخطط
-- Footer مع حقوق النشر
-
-**التنقل الديناميكي**:
-- للمستخدمين المسجلين: زر "Go to Dashboard" و "View Plans"
-- للزوار: زر "Get Started for Free" و "Login"
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/auth/login/email` | Login with email and password |
+| POST | `/auth/register` | Create new account |
+| POST | `/auth/google` | Login via Google |
+| POST | `/auth/refresh-token` | Refresh token |
+| GET | `/auth/me` | Get current user data |
+| GET | `/auth/validate` | Validate token and get permissions |
 
 ---
 
-### 2. صفحة تسجيل الدخول (`/login`)
+## 📄 Pages and Components
 
-**الملف**: `app/login/page.tsx`
+### 1. Home Page (`/`)
 
-**الميزات**:
-- نموذج تسجيل الدخول بالبريد وكلمة المرور
-- زر تسجيل الدخول عبر Google
-- رسائل خطأ ديناميكية
-- إعادة التوجيه للحساب بعد النجاح
-- حماية من الوصول للمستخدمين المسجلين مسبقاً
+**File**: `app/page.tsx`
 
-**التحقق**:
-- حقل البريد الإلكتروني مطلوب
-- حقل كلمة المرور مطلوب
+**Features**:
+- Fixed navigation bar with links to plans and cars
+- Display authentication status (login/logout)
+- Hero section with welcome messages
+- Display 3 main features:
+  - 🔒 High Security - Advanced data protection
+  - ⚡ Ultra Fast - Fast and reliable performance
+  - ⚙️ Full Customization - Extensive customization options
+- CTA for plan subscription
+- Footer with copyright
 
----
-
-### 3. صفحة التسجيل (`/register`)
-
-**الملف**: `app/register/page.tsx`
-
-**الميزات**:
-- نموذج تسجيل شامل مع الحقول:
-  - الاسم الأول (اختياري)
-  - الاسم الأخير (اختياري)
-  - اسم العرض (اختياري)
-  - البريد الإلكتروني (مطلوب)
-  - كلمة المرور (مطلوب - 6 أحرف على الأقل)
-  - تأكيد كلمة المرور (مطلوب)
-
-**التحقق**:
-- تطابق كلمتي المرور
-- طول كلمة المرور (6 أحرف على الأقل)
+**Dynamic Navigation**:
+- For logged-in users: "Go to Dashboard" and "View Plans" buttons
+- For visitors: "Get Started for Free" and "Login" buttons
 
 ---
 
-### 4. صفحة الحساب (`/account`)
+### 2. Login Page (`/login`)
 
-**الملف**: `app/account/page.tsx`
+**File**: `app/login/page.tsx`
 
-**الميزات**:
-- عرض صورة الملف الشخصي (Avatar)
-- عرض معلومات الحساب:
-  - معرف المستخدم
-  - الاسم الأول والأخير
-  - البريد الإلكتروني
-  - اسم العرض
-  - تاريخ الإنشاء والتحديث
-- شارة نوع الحساب (Google/Local)
-- شارة الدور (Owner/Admin/User)
+**Features**:
+- Login form with email and password
+- Google login button
+- Dynamic error messages
+- Redirect to account after success
+- Protection from access for already logged-in users
 
-**لوحة التحكم** (للمالك والمشرفين):
-- إدارة المستخدمين - للمالك أو من لديه صلاحية `view_users`
-- إدارة المشرفين - للمالك فقط
-- إدارة السيارات - للمالك أو من لديه صلاحية `view_cars`
-
-**قسم الاشتراكات**:
-- عرض الاشتراكات النشطة
-- معلومات الخطة والسعر
-- تاريخ التجديد
-- إمكانية إلغاء الاشتراك
+**Validation**:
+- Email field is required
+- Password field is required
 
 ---
 
-### 5. صفحة الخطط (`/plans`)
+### 3. Register Page (`/register`)
 
-**الملف**: `app/plans/page.tsx`
+**File**: `app/register/page.tsx`
 
-**الميزات**:
-- جلب الخطط من API ديناميكياً
-- التبديل بين الفواتير الشهرية والسنوية (خصم 20%)
-- عرض خطة مجانية افتراضية
-- تحويل بيانات API لتنسيق العرض
+**Features**:
+- Comprehensive registration form with fields:
+  - First name (optional)
+  - Last name (optional)
+  - Display name (optional)
+  - Email (required)
+  - Password (required - minimum 6 characters)
+  - Confirm password (required)
 
-**واجهة الخطة**:
+**Validation**:
+- Password match verification
+- Password length (minimum 6 characters)
+
+---
+
+### 4. Account Page (`/account`)
+
+**File**: `app/account/page.tsx`
+
+**Features**:
+- Display profile picture (Avatar)
+- Display account information:
+  - User ID
+  - First and last name
+  - Email
+  - Display name
+  - Creation and update dates
+- Account type badge (Google/Local)
+- Role badge (Owner/Admin/User)
+
+**Control Panel** (for owner and admins):
+- User Management - for owner or those with `view_users` permission
+- Admin Management - for owner only
+- Car Management - for owner or those with `view_cars` permission
+
+**Subscriptions Section**:
+- Display active subscriptions
+- Plan and price information
+- Renewal date
+- Ability to cancel subscription
+
+---
+
+### 5. Plans Page (`/plans`)
+
+**File**: `app/plans/page.tsx`
+
+**Features**:
+- Fetch plans from API dynamically
+- Toggle between monthly and yearly billing (20% discount)
+- Display default free plan
+- Convert API data to display format
+
+**Plan Interface**:
 
 ```typescript
 interface Plan {
@@ -322,31 +322,31 @@ interface Plan {
 }
 ```
 
-**منطق اختيار الخطة**:
-1. الخطة المجانية → إعادة توجيه للتسجيل أو الحساب
-2. الخطة المدفوعة + مستخدم غير مسجل → حفظ في localStorage → التسجيل → الدفع
-3. الخطة المدفوعة + مستخدم مسجل → حفظ في localStorage → الدفع مباشرة
+**Plan Selection Logic**:
+1. Free plan → Redirect to register or account
+2. Paid plan + unregistered user → Save to localStorage → Register → Payment
+3. Paid plan + registered user → Save to localStorage → Direct payment
 
 ---
 
-### 6. صفحة الدفع (`/payment`)
+### 6. Payment Page (`/payment`)
 
-**الملف**: `app/payment/page.tsx`
+**File**: `app/payment/page.tsx`
 
-**الميزات**:
-- تكامل كامل مع Stripe Elements
-- إنشاء/جلب عميل Stripe تلقائياً
-- معالجة الدفع بالبطاقة
-- حفظ الاشتراك في قاعدة البيانات
+**Features**:
+- Full integration with Stripe Elements
+- Automatic Stripe customer creation/fetching
+- Card payment processing
+- Save subscription to database
 
-**خطوات الدفع**:
-1. `loading` - تحميل البيانات
-2. `ready` - جاهز للدفع
-3. `processing` - معالجة الدفع
-4. `success` - نجاح الدفع
-5. `error` - فشل الدفع
+**Payment Steps**:
+1. `loading` - Loading data
+2. `ready` - Ready for payment
+3. `processing` - Processing payment
+4. `success` - Payment successful
+5. `error` - Payment failed
 
-**واجهات Stripe**:
+**Stripe Interfaces**:
 
 ```typescript
 interface StripeCustomer {
@@ -364,40 +364,40 @@ interface StripeSubscription {
 }
 ```
 
-**نقاط نهاية API**:
-- `POST /customers/get-or-create` - إنشاء/جلب عميل Stripe
-- `POST /plans/subscriptions` - إنشاء اشتراك Stripe
-- `POST /subscriptions` - حفظ الاشتراك في قاعدة البيانات
+**API Endpoints**:
+- `POST /customers/get-or-create` - Create/fetch Stripe customer
+- `POST /plans/subscriptions` - Create Stripe subscription
+- `POST /subscriptions` - Save subscription to database
 
 ---
 
-### 7. صفحة نجاح الدفع (`/payment/success`)
+### 7. Payment Success Page (`/payment/success`)
 
-**الملف**: `app/payment/success/page.tsx`
+**File**: `app/payment/success/page.tsx`
 
-**الميزات**:
-- رسالة نجاح مع أيقونة
-- تفاصيل الاشتراك (رقم الفاتورة، تاريخ البدء، الحالة)
-- الخطوات التالية
-- عداد تنازلي للإعادة التوجيه (10 ثوانٍ)
-- أزرار للانتقال للحساب أو الرئيسية
+**Features**:
+- Success message with icon
+- Subscription details (invoice number, start date, status)
+- Next steps
+- Countdown timer for redirect (10 seconds)
+- Buttons to navigate to account or home
 
 ---
 
-### 8. صفحة إدارة المستخدمين (`/users`)
+### 8. User Management Page (`/users`)
 
-**الملف**: `app/users/page.tsx`
+**File**: `app/users/page.tsx`
 
-**الوصول**: المالك أو من لديه صلاحية `view_users`
+**Access**: Owner or those with `view_users` permission
 
-**الميزات**:
-- قائمة المستخدمين مع الترقيم
-- البحث في المستخدمين
-- فلترة حسب نوع المصادقة (Local/Google)
-- عرض حالة الاشتراك لكل مستخدم
-- نظام Load More للتحميل التدريجي
+**Features**:
+- User list with pagination
+- Search users
+- Filter by authentication type (Local/Google)
+- Display subscription status for each user
+- Load More system for progressive loading
 
-**واجهة الاشتراك**:
+**Subscription Interface**:
 
 ```typescript
 interface Subscription {
@@ -419,20 +419,20 @@ interface Subscription {
 
 ---
 
-### 9. صفحة إدارة المشرفين (`/admins`)
+### 9. Admin Management Page (`/admins`)
 
-**الملف**: `app/admins/page.tsx`
+**File**: `app/admins/page.tsx`
 
-**الوصول**: المالك فقط (`isOwner`)
+**Access**: Owner only (`isOwner`)
 
-**الميزات**:
-- قائمة المشرفين الحاليين
-- إضافة مشرف جديد
-- تعديل صلاحيات المشرف
-- حذف مشرف
-- البحث والفلترة
+**Features**:
+- Current admins list
+- Add new admin
+- Edit admin permissions
+- Delete admin
+- Search and filter
 
-**الصلاحيات المتاحة**:
+**Available Permissions**:
 
 ```typescript
 const AVAILABLE_PERMISSIONS = [
@@ -444,7 +444,7 @@ const AVAILABLE_PERMISSIONS = [
 ];
 ```
 
-**واجهة المشرف**:
+**Admin Interface**:
 
 ```typescript
 interface ProjectAdmin {
@@ -459,25 +459,25 @@ interface ProjectAdmin {
 
 ---
 
-### 10. صفحة إدارة السيارات (`/cars`)
+### 10. Car Management Page (`/cars`)
 
-**الملف**: `app/cars/page.tsx`
+**File**: `app/cars/page.tsx`
 
-**الوصول**: 
-- العرض: المالك أو من لديه صلاحية `view_cars`
-- الإضافة: المالك أو من لديه صلاحية `create_cars`
-- التعديل: المالك أو من لديه صلاحية `update_cars`
-- الحذف: المالك أو من لديه صلاحية `delete_cars`
+**Access**: 
+- View: Owner or those with `view_cars` permission
+- Add: Owner or those with `create_cars` permission
+- Edit: Owner or those with `update_cars` permission
+- Delete: Owner or those with `delete_cars` permission
 
-**الميزات**:
-- قائمة السيارات مع الترقيم
-- البحث في السيارات
-- فلترة حسب الشركة المصنعة والسنة
-- إضافة سيارة جديدة
-- تعديل سيارة موجودة
-- حذف سيارة
+**Features**:
+- Car list with pagination
+- Search cars
+- Filter by manufacturer and year
+- Add new car
+- Edit existing car
+- Delete car
 
-**واجهة السيارة**:
+**Car Interface**:
 
 ```typescript
 interface Car {
@@ -491,21 +491,21 @@ interface Car {
 }
 ```
 
-**التحقق عند الإضافة**:
-- جميع الحقول مطلوبة
-- رقم VIN يجب أن يكون 17 حرفاً
+**Validation on Add**:
+- All fields are required
+- VIN must be 17 characters
 
 ---
 
-## 🧩 المكونات
+## 🧩 Components
 
 ### GoogleLoginButton
 
-**الملف**: `components/google-login-button.tsx`
+**File**: `components/google-login-button.tsx`
 
-**الوظيفة**: زر تسجيل الدخول عبر Google OAuth
+**Function**: Google OAuth login button
 
-**الخصائص**:
+**Properties**:
 ```typescript
 interface GoogleLoginButtonProps {
     onSuccess?: () => void;
@@ -513,32 +513,32 @@ interface GoogleLoginButtonProps {
 }
 ```
 
-**الميزات**:
-- يستخدم `@react-oauth/google`
-- حالة تحميل مع Spinner
-- معالجة الأخطاء
-- استدعاء `loginWithGoogle` من AuthContext
+**Features**:
+- Uses `@react-oauth/google`
+- Loading state with Spinner
+- Error handling
+- Calls `loginWithGoogle` from AuthContext
 
 ---
 
-## 🔧 مزودات السياق (Context Providers)
+## 🔧 Context Providers
 
 ### AuthProvider
 
-**الملف**: `lib/auth-context.tsx`
+**File**: `lib/auth-context.tsx`
 
-يلف التطبيق ويوفر:
-- حالة المصادقة
-- معلومات المستخدم
-- وظائف تسجيل الدخول/الخروج
-- إدارة التوكنات
-- التحقق من الصلاحيات
+Wraps the application and provides:
+- Authentication state
+- User information
+- Login/logout functions
+- Token management
+- Permission verification
 
 ### GoogleAuthProvider
 
-**الملف**: `lib/google-auth-provider.tsx`
+**File**: `lib/google-auth-provider.tsx`
 
-يلف التطبيق بـ `GoogleOAuthProvider` من `@react-oauth/google`
+Wraps the application with `GoogleOAuthProvider` from `@react-oauth/google`
 
 ```typescript
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
@@ -546,22 +546,22 @@ const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
 ---
 
-## ⚙️ الإعدادات
+## ⚙️ Configuration
 
-### متغيرات البيئة (.env.local)
+### Environment Variables (.env.local)
 
 ```env
-# رابط API الخلفية
+# Backend API URL
 NEXT_PUBLIC_API_URL=http://localhost:3003/api/v1
 
-# معرف Google OAuth Client
+# Google OAuth Client ID
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=501881985000-sdospc60po1uc4u99jticbeghbddvffg.apps.googleusercontent.com
 
-# مفتاح Stripe العام (في ملف الدفع)
+# Stripe public key (in payment file)
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
 ```
 
-### إعدادات Next.js (next.config.ts)
+### Next.js Configuration (next.config.ts)
 
 ```typescript
 const nextConfig: NextConfig = {
@@ -572,7 +572,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Cross-Origin-Opener-Policy',
-            value: 'same-origin-allow-popups', // مطلوب لـ Google OAuth
+            value: 'same-origin-allow-popups', // Required for Google OAuth
           },
           {
             key: 'Cross-Origin-Embedder-Policy',
@@ -585,7 +585,7 @@ const nextConfig: NextConfig = {
 };
 ```
 
-### إعدادات TypeScript (tsconfig.json)
+### TypeScript Configuration (tsconfig.json)
 
 ```json
 {
@@ -604,143 +604,143 @@ const nextConfig: NextConfig = {
 
 ---
 
-## 🎨 التصميم والأنماط
+## 🎨 Design and Styles
 
-### نظام الألوان
+### Color System
 
-| العنصر | اللون | Tailwind Class |
-|--------|-------|----------------|
-| الخلفية الرئيسية | تدرج رمادي داكن | `from-gray-900 via-gray-800 to-gray-900` |
-| البطاقات | رمادي شفاف | `bg-gray-800/50 backdrop-blur-lg` |
-| الأزرار الرئيسية | أزرق | `bg-blue-600 hover:bg-blue-700` |
-| أزرار النجاح | أخضر | `bg-green-500` |
-| أزرار الخطر | أحمر | `bg-red-500` |
-| النص الرئيسي | أبيض | `text-white` |
-| النص الثانوي | رمادي | `text-gray-400` |
+| Element | Color | Tailwind Class |
+|---------|-------|----------------|
+| Main background | Dark gray gradient | `from-gray-900 via-gray-800 to-gray-900` |
+| Cards | Transparent gray | `bg-gray-800/50 backdrop-blur-lg` |
+| Primary buttons | Blue | `bg-blue-600 hover:bg-blue-700` |
+| Success buttons | Green | `bg-green-500` |
+| Danger buttons | Red | `bg-red-500` |
+| Primary text | White | `text-white` |
+| Secondary text | Gray | `text-gray-400` |
 
-### المكونات المشتركة
+### Shared Components
 
-- **شريط التنقل**: ثابت أعلى الصفحة مع blur effect
-- **البطاقات**: حواف مستديرة مع حدود وظل
-- **الأزرار**: تأثيرات hover وحالات disabled
-- **الحقول**: خلفية داكنة مع تأثير focus ring
-- **رسائل الخطأ**: خلفية حمراء شفافة مع حدود
-- **Loading Spinners**: دوائر متحركة
-
----
-
-## 🔗 نقاط نهاية API (API Endpoints)
-
-### المصادقة
-| الطريقة | المسار | الوصف |
-|---------|--------|-------|
-| POST | `/auth/login/email` | تسجيل الدخول |
-| POST | `/auth/register` | التسجيل |
-| POST | `/auth/google` | تسجيل الدخول بـ Google |
-| POST | `/auth/refresh-token` | تحديث التوكن |
-| GET | `/auth/me` | بيانات المستخدم |
-| GET | `/auth/validate` | التحقق من التوكن |
-
-### المستخدمين
-| الطريقة | المسار | الوصف |
-|---------|--------|-------|
-| GET | `/users` | قائمة المستخدمين |
-| GET | `/users/:id` | مستخدم محدد |
-
-### المشرفين
-| الطريقة | المسار | الوصف |
-|---------|--------|-------|
-| GET | `/project-admins` | قائمة المشرفين |
-| POST | `/project-admins` | إضافة مشرف |
-| PUT | `/project-admins/:id` | تعديل صلاحيات |
-| DELETE | `/project-admins/:id` | حذف مشرف |
-
-### السيارات
-| الطريقة | المسار | الوصف |
-|---------|--------|-------|
-| GET | `/cars` | قائمة السيارات |
-| POST | `/cars` | إضافة سيارة |
-| PUT | `/cars/:id` | تعديل سيارة |
-| DELETE | `/cars/:id` | حذف سيارة |
-
-### الاشتراكات والدفع
-| الطريقة | المسار | الوصف |
-|---------|--------|-------|
-| GET | `/plans/subscription-prices` | قائمة الخطط |
-| POST | `/plans/subscriptions` | إنشاء اشتراك Stripe |
-| POST | `/customers/get-or-create` | إنشاء/جلب عميل Stripe |
-| POST | `/subscriptions` | حفظ الاشتراك |
-| POST | `/subscriptions/me/cancel` | إلغاء الاشتراك |
-| GET | `/subscriptions/user/:id` | اشتراكات مستخدم |
+- **Navigation bar**: Fixed at top with blur effect
+- **Cards**: Rounded corners with borders and shadows
+- **Buttons**: Hover effects and disabled states
+- **Input fields**: Dark background with focus ring effect
+- **Error messages**: Transparent red background with borders
+- **Loading Spinners**: Animated circles
 
 ---
 
-## 📦 سكربتات التشغيل
+## 🔗 API Endpoints
+
+### Authentication
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/auth/login/email` | Login |
+| POST | `/auth/register` | Register |
+| POST | `/auth/google` | Google login |
+| POST | `/auth/refresh-token` | Refresh token |
+| GET | `/auth/me` | User data |
+| GET | `/auth/validate` | Token validation |
+
+### Users
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/users` | User list |
+| GET | `/users/:id` | Specific user |
+
+### Admins
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/project-admins` | Admins list |
+| POST | `/project-admins` | Add admin |
+| PUT | `/project-admins/:id` | Edit permissions |
+| DELETE | `/project-admins/:id` | Delete admin |
+
+### Cars
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/cars` | Cars list |
+| POST | `/cars` | Add car |
+| PUT | `/cars/:id` | Edit car |
+| DELETE | `/cars/:id` | Delete car |
+
+### Subscriptions and Payments
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/plans/subscription-prices` | Plans list |
+| POST | `/plans/subscriptions` | Create Stripe subscription |
+| POST | `/customers/get-or-create` | Create/fetch Stripe customer |
+| POST | `/subscriptions` | Save subscription |
+| POST | `/subscriptions/me/cancel` | Cancel subscription |
+| GET | `/subscriptions/user/:id` | User subscriptions |
+
+---
+
+## 📦 Scripts
 
 ```json
 {
   "scripts": {
-    "dev": "next dev",        // تشغيل بيئة التطوير
-    "build": "next build",    // بناء الإنتاج
-    "start": "next start",    // تشغيل الإنتاج
-    "lint": "eslint"          // فحص الكود
+    "dev": "next dev",        // Run development environment
+    "build": "next build",    // Build for production
+    "start": "next start",    // Run production
+    "lint": "eslint"          // Code linting
   }
 }
 ```
 
 ---
 
-## 🚀 تشغيل المشروع
+## 🚀 Running the Project
 
-### متطلبات التشغيل
+### Requirements
 - Node.js 18+
-- npm أو yarn
-- Backend API يعمل على `http://localhost:3003`
+- npm or yarn
+- Backend API running on `http://localhost:3003`
 
-### خطوات التشغيل
+### Setup Steps
 
 ```bash
-# 1. تثبيت التبعيات
+# 1. Install dependencies
 npm install
 
-# 2. إنشاء ملف .env.local
-# أضف المتغيرات المطلوبة
+# 2. Create .env.local file
+# Add required variables
 
-# 3. تشغيل بيئة التطوير
+# 3. Run development environment
 npm run dev
 
-# 4. فتح المتصفح على
+# 4. Open browser at
 http://localhost:3000
 ```
 
 ---
 
-## 📝 ملاحظات مهمة
+## 📝 Important Notes
 
-1. **الصلاحيات**: نظام الصلاحيات مرن وقابل للتوسع
-2. **Google OAuth**: يتطلب إعداد مشروع في Google Cloud Console
-
----
-
-## 🔒 الأمان والحماية
-
-### Headers المُعدّة
-- `Cross-Origin-Opener-Policy: same-origin-allow-popups` - لدعم Google OAuth popups
-- `Cross-Origin-Embedder-Policy: unsafe-none` - للتوافق مع Stripe
-
-### التحقق من الصلاحيات
-- التحقق من التوكن في كل طلب API
-- التحقق من الدور قبل عرض الصفحات المحمية
-- التحقق من الصلاحيات قبل تنفيذ العمليات
+1. **Permissions**: The permission system is flexible and extensible
+2. **Google OAuth**: Requires setting up a project in Google Cloud Console
 
 ---
 
-## 📞 الدعم والتواصل
+## 🔒 Security
 
-- **المؤلف:** El-khodary
-- **الإصدار:** 1.0.0
-- **الترخيص:** ISC
+### Configured Headers
+- `Cross-Origin-Opener-Policy: same-origin-allow-popups` - To support Google OAuth popups
+- `Cross-Origin-Embedder-Policy: unsafe-none` - For Stripe compatibility
+
+### Permission Verification
+- Token verification on every API request
+- Role verification before displaying protected pages
+- Permission verification before executing operations
 
 ---
 
-*آخر تحديث: يناير 2026*
+## 📞 Support and Contact
+
+- **Author:** El-khodary
+- **Version:** 1.0.0
+- **License:** ISC
+
+---
+
+*Last updated: January 2026*
